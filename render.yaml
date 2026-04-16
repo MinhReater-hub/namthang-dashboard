@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: namthang-dashboard
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerCommand: gunicorn app:server --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 180
+    autoDeployTrigger: commit
+    healthCheckPath: /
+
+  - type: cron
+    name: namthang-refresh-data
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerCommand: python refresh_data.py
+    schedule: "0 23 * * *"
